@@ -1,0 +1,56 @@
+/* The photo hunt: the photo and its buttons sit along the top while you fly, and the list of hunts fills the page. */
+#hunt{position:fixed;top:calc(50px + env(safe-area-inset-top,0px));left:0;right:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;padding:4px var(--pad) 16px;align-items:start;background:linear-gradient(#000a,#0009 70%,#0000);transition:opacity .3s,visibility .3s}
+#huntPic{grid-row:1/3;width:108px;height:108px;border-radius:6px;overflow:hidden;background:#1a1816;box-shadow:0 0 0 2px #fff,0 4px 18px #000}
+#huntPic img{display:block;width:100%;height:100%;object-fit:cover}
+#huntWords{text-shadow:0 0 3px #000,0 0 9px #000,0 1px 2px #000}
+#huntHead{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);line-height:1.2}
+#huntHead .stars{display:flex;gap:1px;color:#8d8478}#huntHead .stars svg{width:18px;height:18px}
+#huntSay{font-size:16px;line-height:1.28;font-weight:500;margin-top:3px;min-height:2.56em;text-wrap:pretty}
+#huntEnd{width:44px;margin:-10px -12px 0 -12px;display:grid;place-items:center;color:var(--soft)}
+#huntRow{grid-column:2/4;display:flex;gap:8px;margin-top:6px;align-self:end}
+#huntRow button{font-size:15px}
+#huntGo{flex:0 1 auto;min-width:0;padding:0 16px;border-radius:22px;background:var(--ink);color:#14100a;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#huntGo:disabled{background:#ffffff2b;color:var(--soft);cursor:default}
+#huntClue{flex:none;padding:0 14px;border-radius:22px;background:#000a;box-shadow:inset 0 0 0 1.5px #ffffff66;font-weight:500}
+#hunt.found #huntGo{background:#ffc46b}
+#hunt.no{animation:huntno .4s}@keyframes huntno{20%{transform:translateX(-8px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){#hunt.no{animation:none}}
+body.bare #hunt,body.cruise #hunt{opacity:0;visibility:hidden}body.bare #hunt *{pointer-events:none}
+body.hunting header:not(#huntMenu header):not(.x){background:linear-gradient(#000c,#0000)}
+/* While you hunt, the page keeps its own photos to itself: small pictures blur, photo buttons and other games step aside. */
+body.hunting #see .photo,body.hunting #row,body.hunting #clock{display:none!important}
+body.hunting #see button:not(.go) img,body.hunting #gdock img,body.hunting #moons .chips img[src^=blob]{filter:blur(5px)}
+body.hunting #dock :is([data-id=play],[data-id=blackhole],[data-id=dance],[data-id=photohunt],[data-id=all],[data-id=out]){display:none}
+body.hunting.far #dock :is([data-id=out]){display:flex}
+body.hunting #toast{top:calc(58px + var(--hunt,0px))}
+body:is(.slinging,.keyed,.holed,.stood,.huntmenu) #hunt{visibility:hidden}
+
+#huntMenu{position:fixed;inset:0;background:#000;z-index:5;outline:0}
+#huntMenu header{padding-bottom:6px;background:none}
+#huntBack{display:flex;align-items:center;gap:4px;font-size:19px;font-weight:500;padding-right:12px}#huntBack svg{margin-left:-7px}
+body.huntmenu>:is(#foot,#cap,#tags,#signs,#onward,#toast),body.huntmenu>header{visibility:hidden}
+#huntList{position:absolute;inset:50px 0 0;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--pad) 28px}
+#huntList>*{max-width:640px;margin-inline:auto}
+#huntList h1{font-size:44px;font-weight:500;line-height:1;letter-spacing:-.015em}
+#huntList p{color:var(--soft);margin-top:10px;text-wrap:pretty}#huntList .key{font-size:14px;margin-top:16px}
+#huntDone{margin-top:14px}#huntDone h2{font-size:24px;font-weight:500;line-height:1.15;color:#ffc46b}#huntList #huntDone p{color:var(--ink);margin-top:4px}
+#huntRounds{margin-top:16px;border-top:1px solid var(--line)}
+#huntRounds button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;text-align:left;padding:14px 0 13px;border-bottom:1px solid var(--line)}
+#huntRounds .way{grid-column:1/-1;display:flex;gap:7px;margin-bottom:8px}
+#huntRounds img{width:46px;height:46px;border-radius:3px;object-fit:cover;filter:blur(4px) brightness(.8);clip-path:inset(0 round 3px)}
+#huntRounds img.found{filter:none}
+#huntRounds b{font-size:23px;font-weight:500;line-height:1.15}#huntRounds small{grid-column:1;font-size:14px;color:var(--soft);line-height:1.3}
+#huntRounds .sum{grid-column:2;grid-row:2/4;display:flex;align-items:center;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}#huntRounds .sum i{font-style:normal;font-size:15px;color:var(--soft);margin-right:5px}
+#huntRounds .sum svg{width:22px;height:22px;stroke-width:1.5;color:#ffc46b;fill:#ffc46b}
+
+/* What stands above and below the words in the photo viewer when a hunt opened it. */
+#photoTop:empty,#photoEnd:empty{display:none}
+#huntGot{display:flex;align-items:center;gap:12px;margin:0 0 8px!important}#huntGot b{font-size:22px;font-weight:500;color:#ffc46b;line-height:1.1}#huntGot .stars{display:flex;gap:2px;color:#6f675d}
+#photoEnd{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin-top:10px;padding:10px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-16px - env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000 12px)}
+#huntOn{padding:0 22px;border-radius:22px;background:#ffc46b;color:#14100a;font-weight:500}#huntStay{padding:0 14px;font-weight:500}
+
+@media (min-width:860px),(min-aspect-ratio:13/10) and (max-height:560px),(min-width:680px) and (min-aspect-ratio:9/10){
+  #hunt{left:auto;width:min(430px,56vw);background:radial-gradient(farthest-side at 60% 45%,#0009,#0000);padding-right:max(16px,env(safe-area-inset-right,0px))}
+  #photoEnd{background:none;position:static}
+}
+@media (max-width:374px){#huntPic{width:84px;height:84px}#huntSay{font-size:15px}#huntClue{padding:0 11px}#huntGo{padding:0 12px}}

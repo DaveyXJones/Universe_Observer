@@ -1,18 +1,23 @@
 // The photograph viewer: swipe for the next, pinch to look closer.
 import { PHOTOS } from './places.js';
 const $ = id => document.getElementById(id), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-let list = [], at = 0, z = 1, x = 0, y = 0, ready = false; const F = new Map();
+let list = [], game = null, at = 0, z = 1, x = 0, y = 0, ready = false; const F = new Map();
 const put = soft => { const s = $('shot'); s.style.transition = soft ? 'transform .25s, opacity .25s' : 'opacity .25s'; s.style.transform = `translate(${x}px,${y}px) scale(${z})`; };
 function hold() { const r = $('stage'), mx = r.clientWidth * (z - 1) / 2, my = r.clientHeight * (z - 1) / 2; x = clamp(x, -mx, mx); y = clamp(y, -my, my); }
+/** A photo by its name, or one that brings its own words: [title, text, who and when, credit, page, file]. */
+const shotOf = x => Array.isArray(x) ? x : [...PHOTOS[x], `p/${x}.webp`];
 function show(i) {
-  at = (i + list.length) % list.length; const p = PHOTOS[list[at]] , im = $('shot'); z = 1; x = y = 0; put();
-  im.style.opacity = 0; im.onload = () => { im.style.opacity = 1; }; im.onerror = () => { $('photoText').textContent = 'This picture did not arrive. Check the connection and try again.'; }; im.src = `p/${list[at]}.webp`; im.alt = p[0];
+  at = (i + list.length) % list.length; const p = shotOf(list[at]), im = $('shot'); z = 1; x = y = 0; put();
+  im.style.opacity = 0; im.onload = () => { im.style.opacity = 1; }; im.onerror = () => { $('photoText').textContent = 'This picture did not arrive. Check the connection and try again.'; }; im.src = p[5]; im.alt = game?.ask ? 'The photo you are looking for' : p[0]; $('photoTop').replaceChildren(...(game?.top || [])); $('photoEnd').replaceChildren(...(game?.end || []));
   $('photoTitle').textContent = p[0]; $('photoText').textContent = p[1]; $('photoBy').textContent = p[2];
-  const from = $('photoFrom'); from.replaceChildren('Credit: ' + p[3] + '. ', Object.assign(document.createElement('a'), { href: p[4], target: '_blank', rel: 'noopener', textContent: 'Where it came from' }));
+  const from = $('photoFrom'); from.replaceChildren('Credit: ' + p[3] + '. ', ...(p[4] ? [Object.assign(document.createElement('a'), { href: p[4], target: '_blank', rel: 'noopener', textContent: 'Where it came from' })] : []));
+  if (game?.ask) { $('photoTitle').textContent = game.ask; for (const id of ['photoText', 'photoBy', 'photoFrom']) $(id).textContent = ''; } // a hunt doesn't give the answer away
   $('legend').scrollTop = 0; const many = list.length > 1; $('photoBack').hidden = $('photoNext').hidden = !many; $('photoCount').textContent = many ? `${at + 1} of ${list.length}` : '';
-  if (many) new Image().src = `p/${list[(at + 1) % list.length]}.webp`;
+  if (many) new Image().src = shotOf(list[(at + 1) % list.length])[5];
 }
-export function openPhoto(l, i = 0) { list = l; if (!ready) setup(); show(i); if (!$('photo').open) $('photo').showModal(); }
+/** hunt: what the photo hunt adds, either a question in place of the words, or what goes above and below them. */
+export function openPhoto(l, i = 0, hunt = null) { list = l; game = hunt; if (!ready) setup(); show(i); if (!$('photo').open) $('photo').showModal(); }
+export const shutPhoto = () => $('photo').close();
 function setup() {
   ready = true; const S = $('stage'), D = $('photo'); let start = null, gap = 0, tap = 0;
   $('photoShut').onclick = () => D.close(); $('photoBack').onclick = () => show(at - 1); $('photoNext').onclick = () => show(at + 1);

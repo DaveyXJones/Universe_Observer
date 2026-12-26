@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Solar system explorer</title>
-<meta name="description" content="A 3D solar system to fly through. Turn it with a finger, pinch to zoom from the whole system down to one moon, and tap any world to go there and read about it. Shows the Sun, eight planets, Pluto, Ceres, 20 moons, 13 comets and 13 asteroids with NASA maps, lit against black space with real stars. Ride along with Halley’s Comet in 1986 or 2061 and watch its tails grow, see asteroid Apophis skim past Earth in 2029 with the Ramses and OSIRIS-APEX spacecraft, visit it in 2036, 2051 and 2068, aim it at a gravitational keyhole, watch 7,000 real asteroids circle, and let two planets draw their dance. Fly down to 28 real places, such as the Apollo 17 landing site and Jezero crater, through pictures taken from orbit, stand on Mars beside Perseverance, Curiosity, Spirit, Opportunity or Pathfinder and look all around in 360-degree rover photos, fly around and fall into a black hole drawn with real light bending, compare the sizes of black holes, and open photographs from Webb, Juno, Cassini, Voyager and other missions. Play Slingshot: launch a probe and use the planets’ gravity to fling it to Mars, Mercury, Saturn or Neptune, as the Voyagers did. Then keep going: fly out past Voyager 1 and the nearest stars, through nebulae photographed by Hubble and Webb, to the center of the Milky Way and Andromeda, and on through a map of real galaxies to the oldest light at the edge of the observable universe. Every stop tells what was happening on Earth when its light set out. Switch to true scale, or speed up time. Also called an orrery, a planetarium or a space simulator.">
+<meta name="description" content="A 3D solar system to fly through. Turn it with a finger, pinch to zoom from the whole system down to one moon, and tap any world to go there and read about it. Shows the Sun, eight planets, Pluto, Ceres, 20 moons, 13 comets and 13 asteroids with NASA maps, lit against black space with real stars. Ride along with Halley’s Comet in 1986 or 2061 and watch its tails grow, see asteroid Apophis skim past Earth in 2029 with the Ramses and OSIRIS-APEX spacecraft, visit it in 2036, 2051 and 2068, aim it at a gravitational keyhole, watch 7,000 real asteroids circle, and let two planets draw their dance. Fly down to 28 real places, such as the Apollo 17 landing site and Jezero crater, through pictures taken from orbit, stand on Mars beside Perseverance, Curiosity, Spirit, Opportunity or Pathfinder and look all around in 360-degree rover photos, fly around and fall into a black hole drawn with real light bending, compare the sizes of black holes, and open photographs from Webb, Juno, Cassini, Voyager and other missions. Go on a photo hunt: look at a real photo and fly to where it was taken. Play Slingshot: launch a probe and use the planets’ gravity to fling it to Mars, Mercury, Saturn or Neptune, as the Voyagers did. Then keep going: fly out past Voyager 1 and the nearest stars, through nebulae photographed by Hubble and Webb, to the center of the Milky Way and Andromeda, and on through a map of real galaxies to the oldest light at the edge of the observable universe. Every stop tells what was happening on Earth when its light set out. Switch to true scale, or speed up time. Also called an orrery, a planetarium or a space simulator.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="keyhole.css">
 <link rel="stylesheet" href="stand.css">
 <link rel="stylesheet" href="hole.css">
+<link rel="stylesheet" href="hunt.css">
 </head>
 <body>
 <canvas id="space" tabindex="0" role="img" aria-label="The solar system in 3D. Drag to turn, pinch or scroll to zoom, tap a world to go there. Arrow keys turn, plus and minus zoom."></canvas>
@@ -65,10 +66,12 @@
 <dialog id="photo" aria-labelledby="photoTitle">
   <div id="stage"><img id="shot" alt="" draggable="false"></div>
   <div id="legend">
+    <div id="photoTop"></div>
     <h2 id="photoTitle"></h2>
     <p id="photoText"></p>
     <p id="photoBy"></p>
     <p id="photoFrom"></p>
+    <div id="photoEnd"></div>
   </div>
   <button type="button" class="tuck" id="photoTuck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/><path class="slash" d="M4.5 19.5l15-15"/></svg><span>Hide text</span></button>
   <button type="button" id="photoShut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -81,6 +84,8 @@
 <div id="key" role="region" aria-label="The keyhole" hidden></div>
 <div id="stand" role="region" aria-label="Standing on Mars" hidden></div>
 <div id="hole" role="region" aria-label="A black hole" hidden></div>
+<section id="hunt" aria-label="Photo hunt" hidden></section>
+<div id="huntMenu" role="region" aria-label="Photo hunt" hidden></div>
 
 <div id="cover">
   <div>
@@ -169,6 +174,13 @@
       <li>The stars and Milky Way behind the hole are the sky as seen from Earth, not from there.</li>
       <li>During the fall the view widens into a fish-eye, so you can see the whole hole, and the film slows down toward the middle.</li>
       <li>Weights of black holes are measured, but not exactly. TON 618 is the least sure: estimates run from 40 to 66 billion Suns.</li>
+    </ul>
+    <h3>Photo hunt</h3>
+    <p>All 30 pictures come from real missions and telescopes. The questions, clues and hints are this page’s own. When you find a picture, its true story and its credit come with it.</p>
+    <ul>
+      <li>Colors are often made stronger to bring out detail, and Saturn’s hexagon has false colors. The pictures say so where it matters.</li>
+      <li>Three kinds were not made with light you could see. Radar drew the pancake domes on Venus, radio telescopes caught the black hole, and the Webb telescope sees infrared.</li>
+      <li>Your stars are kept on this device only.</li>
     </ul>
     <h3>Slingshot</h3>
     <p>The pull of the Sun and all eight planets on your probe is worked out for real, with each planet where NASA’s orbit data puts it on that day. Launch when and how Voyager 2 did, and the probe here passes Jupiter, Saturn and Uranus within 20,000 miles of where it did, and gets to Neptune two months early.</p>

@@ -7,6 +7,7 @@ A solar system you can fly through in the browser, and keep going, all the way t
 - **The solar system:** the Sun, eight planets, Pluto, Ceres, 20 moons and 26 comets and asteroids, in their real places for any date from 1800 to 2100.
 - **Close-ups:** 28 places to fly down to, and five spots on Mars where you can stand beside a rover and look around.
 - **Apophis:** the 2029 flyby with the Ramses and OSIRIS-APEX spacecraft, and a gravitational keyhole you can aim for.
+- **Photo hunt:** 30 real photos in six hunts. Look at one, fly to where it was taken, and find out what it shows.
 - **Slingshot:** five missions where you bend a probe's path around real planets.
 - **The galaxy and beyond:** a trip from Voyager 1 past Andromeda, through a map of real galaxies, to the oldest light there is.
 - **Black holes:** one to fly around and fall into, drawn with light bent the way Einstein's equations say, and real photos.
