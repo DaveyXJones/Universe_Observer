@@ -1,0 +1,44 @@
+/* The black hole: the picture fills the page, the words sit at the bottom, or at the side where there is room. */
+#hole{position:fixed;inset:0;z-index:5;outline:0;--c:#ffb26b}
+#hView,#hBoard{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;cursor:grab}#hView:active,#hBoard:active{cursor:grabbing}
+#hole[data-tab=tele] #hView{cursor:default}
+#hole:focus-visible #hView{box-shadow:inset 0 0 0 2px var(--c)}
+#hole header{z-index:1;padding-bottom:20px}
+#hBack{display:flex;align-items:center;gap:4px;font-size:19px;font-weight:500;padding-right:12px;text-shadow:0 0 4px #000,0 0 10px #000a;pointer-events:auto}#hBack svg{margin-left:-7px}
+#hTuck{margin-left:auto;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:15px;text-shadow:0 0 4px #000,0 0 10px #000a}
+#hFoot{position:absolute;left:0;right:0;bottom:0;padding:30px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000b 30px,#000d);pointer-events:none}
+#hFoot>*{pointer-events:auto}
+#hWords{padding:0 var(--pad);max-height:32vh;overflow-y:auto;scrollbar-width:none}
+#hHead{font-size:27px;font-weight:500;line-height:1.1}
+#hText{margin-top:5px;max-width:62ch;text-wrap:pretty}
+#hole[data-tab=fall] #hText{min-height:5.6em}
+#hRead{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:12px;margin:9px var(--pad) 0}
+#hRead small{display:block;font-size:13px;line-height:1.25;color:var(--soft)}
+#hRead b{display:block;font-size:16px;line-height:1.2;font-weight:500;font-variant-numeric:tabular-nums;min-height:2.4em}
+#hZoom{display:flex;align-items:center;gap:12px;margin:4px var(--pad) 0;font-size:15px;color:var(--soft)}
+#hZoom input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer}
+#hZoom input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:#ffffff5c}#hZoom input::-moz-range-track{height:3px;border-radius:2px;background:#ffffff5c}
+#hZoom input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:var(--ink)}#hZoom input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--ink)}
+#hChips{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:2px var(--pad) 0;overscroll-behavior-x:contain}
+#hChips button{flex:none;min-height:46px;padding:0 1px;font-size:16px;font-weight:500;white-space:nowrap}
+#hChips button[aria-pressed=true]{color:var(--c);box-shadow:inset 0 -2px 0 var(--c)}
+#hChips .shot{display:flex;align-items:center;gap:9px;min-height:60px;font-size:15px;line-height:1.2;text-align:left;white-space:normal;max-width:190px}#hChips .shot img{width:52px;height:52px;border-radius:6px;object-fit:cover;flex:none}
+#hLine{display:flex;align-items:center}#hLine #hChips{flex:1;min-width:0}
+#hRow{display:flex;margin:6px var(--pad) 0;border-top:1px solid #ffffff2e;padding-top:4px}
+#hTabs{display:flex;gap:4px 24px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+#hTabs button{flex:none;min-height:46px;padding:0 1px;font-size:15.5px;font-weight:500;color:var(--soft);white-space:nowrap}
+#hTabs button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+#hGo{flex:none;margin-right:var(--pad);min-height:46px;padding:0 20px;border-radius:23px;background:var(--ink);color:#14100a;font-size:17px;font-weight:500;white-space:nowrap}
+#hReal{position:absolute;margin:0;overflow:hidden;background:#000;cursor:pointer}#hReal img{position:absolute;display:block}
+#hOurs,#hTrue{position:absolute;font-size:14px;line-height:1.25;text-align:center;pointer-events:none}
+#hole.bare :is(#hFoot,#hBack){visibility:hidden}
+@media (min-aspect-ratio:21/20) and (min-width:640px),(min-width:680px) and (min-aspect-ratio:9/10){
+  #hFoot{right:auto;top:0;width:min(370px,42vw);padding:60px 0 16px;background:linear-gradient(90deg,#000000e8 82%,#0000);display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:none}
+  #hFoot>*{flex:none;margin-right:38px}#hWords{max-height:none}
+  #hChips{flex-wrap:wrap;gap:0 18px;padding-top:8px}#hChips .shot{max-width:100%;width:100%}
+  #hLine{flex-wrap:wrap;gap:10px 0}#hLine #hChips{flex:1 0 100%}#hGo{margin-left:var(--pad)}#hTabs{flex-wrap:wrap;gap:4px 18px}
+  #hRead{grid-template-columns:1fr;gap:4px}#hRead div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}#hRead b{min-height:0;text-align:right}
+}
+@media (max-height:520px){#hHead{font-size:21px}#hText{font-size:15px;line-height:1.3}#hole[data-tab=fall] #hText{min-height:0}#hFoot{padding-top:50px;padding-bottom:4px}#hChips button,#hTabs button,#hGo{min-height:38px;font-size:15px}#hRow{margin-top:2px}#hZoom input{height:36px}}
+@media (max-width:400px) and (max-aspect-ratio:9/10){#hTabs{gap:4px 18px}#hTabs button{font-size:15px}}
+body.holed>:is(#foot,#cap,#tags,#signs,#onward,#toast),body.holed>header{visibility:hidden}

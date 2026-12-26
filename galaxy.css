@@ -1,0 +1,35 @@
+/* The galaxy: its own row of stops, its own names, and how far the camera has come. */
+#signs{position:fixed;inset:0;overflow:hidden;pointer-events:none;display:none}
+#signs b{position:absolute;left:0;top:0;font-weight:500;font-size:14px;line-height:18px;white-space:nowrap;text-shadow:0 0 3px #000,0 0 8px #000,0 1px 2px #000;opacity:0;transition:opacity .25s;will-change:transform}
+#gdock{display:none;overflow-x:auto;scrollbar-width:none;padding:0 max(8px,calc(var(--pad) - 10px)) 6px;overscroll-behavior-x:contain}
+#gdock::-webkit-scrollbar{display:none}
+#gdock button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;font-size:13px;line-height:1.15;color:var(--soft);padding:6px 3px;text-align:center}
+#gdock img{width:38px;height:38px;object-fit:cover;border-radius:50%}
+#dock svg{width:38px;height:38px;stroke-width:2;color:#ffc46b}#dock svg circle{fill:currentColor;stroke:none}
+#dock [data-id=out] img,#dock [data-id=all] img{border-radius:50%}
+#gdock button[aria-current=true]{color:var(--ink)}
+#gdock button[aria-current=true] img{box-shadow:0 0 0 2px var(--glow)}
+body.galaxy #tags,body.galaxy #row,body.galaxy #dock,body.galaxy #rule{display:none!important}
+body.galaxy #signs{display:block}
+body.galaxy #gdock{display:flex}
+#see .next small{display:block;font-size:12px;color:var(--c)}
+@media (min-width:860px),(min-aspect-ratio:13/10) and (max-height:560px),(min-width:680px) and (min-aspect-ratio:9/10){
+  body.galaxy #gdock{grid-column:1/-1;padding-top:14px}
+  body.galaxy #panel{background:#0d0b0a94;border-radius:0 18px 18px 0;padding-bottom:14px}body.galaxy #see{margin-bottom:0}
+}
+@media (max-height:560px){#gdock span{display:none}#gdock button{width:48px}}
+
+/* What Earth was like when this light left: a second line under the distance. */
+#cap #then{pointer-events:auto;display:none;text-align:inherit;font:inherit;line-height:1.25;color:var(--ink);padding:9px 11px 8px;margin:4px -11px -6px;border-top:1px solid #ffffff24;width:calc(100% + 22px);min-height:44px}
+body.galaxy #cap #then:not([hidden]){display:block}
+#cap #then small{display:block;font-size:13px;color:var(--soft)}
+#cap #then::after{content:'';display:inline-block;width:7px;height:7px;margin:0 0 1px 8px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+#cap #then[aria-pressed=true]::after{transform:rotate(135deg);margin-bottom:4px}
+@media (max-height:720px){#cap #then{padding:6px 11px 5px;min-height:44px}#cap #then small{display:none}#cap #then::before{content:'Earth then: ';color:var(--soft)}}
+#kind.then{color:var(--ink)}
+#wind{padding:6px 0 4px;pointer-events:auto}#wind label{display:block;font-size:15px;line-height:1.35;color:var(--soft);min-height:2.7em}#age{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:520px;height:44px;margin:0;background:none;cursor:pointer}
+#age::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:#ffffff5c}#age::-moz-range-track{height:3px;border-radius:2px;background:#ffffff5c}
+#age::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:var(--ink)}#age::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--ink)}
+/* The long way out: nothing in front of the view until it is over. */
+#panel,#gdock{transition:opacity .5s}body.cruise #panel,body.cruise #gdock{opacity:0;pointer-events:none}body.cruise #panel>*{pointer-events:none}
+body.galaxy #cap.off{visibility:hidden}

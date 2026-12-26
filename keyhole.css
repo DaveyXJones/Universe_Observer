@@ -1,0 +1,33 @@
+/* The keyhole: the board fills the page, the words sit at the bottom, or at the side where there is room. */
+#key{position:fixed;inset:0;background:#000;z-index:5;outline:0;--c:#e0a07a}
+#board{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0;user-select:none;-webkit-user-select:none}
+#board:focus-visible{box-shadow:inset 0 0 0 2px var(--c)}
+#key header{padding-bottom:6px;background:none;z-index:1}
+#kBack{display:flex;align-items:center;gap:4px;font-size:19px;font-weight:500;padding-right:12px}#kBack svg{margin-left:-7px}
+#kTuck{margin-left:auto;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:15px}
+#kNot{position:absolute;left:var(--pad);top:52px;padding:3px 11px;border-radius:12px;background:#ffd77a;color:#14100a;font-size:14px;font-weight:500;pointer-events:none}
+#kFoot{position:absolute;left:0;right:0;bottom:0;padding:10px var(--pad) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000d 26px)}
+#kHead{font-size:28px;font-weight:500;line-height:1.1}
+#kText{margin-top:5px;max-width:60ch;text-wrap:pretty}
+#kRead{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-top:10px}
+#kRead small{display:block;font-size:13px;line-height:1.25;color:var(--soft)}
+#kRead b{display:block;font-size:16px;line-height:1.2;font-weight:500;font-variant-numeric:tabular-nums}
+#kZoom{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:15px;color:var(--soft)}
+#kZoom input{-webkit-appearance:none;appearance:none;flex:1;height:44px;margin:0;background:none;cursor:pointer}
+#kZoom input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:#ffffff5c}#kZoom input::-moz-range-track{height:3px;border-radius:2px;background:#ffffff5c}
+#kZoom input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:var(--ink)}#kZoom input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--ink)}
+#kRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+#kTabs{display:flex;gap:18px;flex:1 0 100%}
+#kTabs button{padding:0 1px;font-size:16px;font-weight:500;color:var(--soft);white-space:nowrap}
+#kTabs button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--c)}
+#kShow{min-height:48px;padding:0 6px;font-weight:500;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#kGo{margin-left:auto;min-height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:#14100a;font-size:17px;font-weight:500;white-space:nowrap}
+#key.bare :is(#kHead,#kText,#kRead,#kNot){display:none}
+@media (min-aspect-ratio:21/20) and (min-width:640px),(min-width:680px) and (min-aspect-ratio:9/10){
+  #kFoot{right:auto;top:0;width:min(380px,44vw);padding:60px 20px 20px var(--pad);background:#0d0b0a;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;justify-content:safe center}#kFoot>*{flex:none}
+  #kNot{left:auto;right:16px;top:auto;bottom:16px}
+  #key.bare #kFoot{background:none;justify-content:flex-end;pointer-events:none}#key.bare #kFoot>*{pointer-events:auto}
+  #kRead{grid-template-columns:1fr;gap:8px}#kRead div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+}
+@media (max-height:520px){#kHead{font-size:22px}#kText{font-size:15px;line-height:1.3}#kFoot{padding-top:48px}#kRow{margin-top:4px}#kZoom{margin-top:0}}
+body.keyed>:is(#foot,header,#cap,#tags,#signs,#onward,#toast){visibility:hidden}

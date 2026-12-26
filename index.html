@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solar system explorer</title>
+<meta name="description" content="A 3D solar system to fly through. Turn it with a finger, pinch to zoom from the whole system down to one moon, and tap any world to go there and read about it. Shows the Sun, eight planets, Pluto, Ceres, 20 moons, 13 comets and 13 asteroids with NASA maps, lit against black space with real stars. Ride along with Halley’s Comet in 1986 or 2061 and watch its tails grow, see asteroid Apophis skim past Earth in 2029 with the Ramses and OSIRIS-APEX spacecraft, visit it in 2036, 2051 and 2068, aim it at a gravitational keyhole, watch 7,000 real asteroids circle, and let two planets draw their dance. Fly down to 28 real places, such as the Apollo 17 landing site and Jezero crater, through pictures taken from orbit, stand on Mars beside Perseverance, Curiosity, Spirit, Opportunity or Pathfinder and look all around in 360-degree rover photos, fly around and fall into a black hole drawn with real light bending, compare the sizes of black holes, and open photographs from Webb, Juno, Cassini, Voyager and other missions. Play Slingshot: launch a probe and use the planets’ gravity to fling it to Mars, Mercury, Saturn or Neptune, as the Voyagers did. Then keep going: fly out past Voyager 1 and the nearest stars, through nebulae photographed by Hubble and Webb, to the center of the Milky Way and Andromeda, and on through a map of real galaxies to the oldest light at the edge of the observable universe. Every stop tells what was happening on Earth when its light set out. Switch to true scale, or speed up time. Also called an orrery, a planetarium or a space simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="galaxy.css">
+<link rel="stylesheet" href="sling.css">
+<link rel="stylesheet" href="keyhole.css">
+<link rel="stylesheet" href="stand.css">
+<link rel="stylesheet" href="hole.css">
+</head>
+<body>
+<canvas id="space" tabindex="0" role="img" aria-label="The solar system in 3D. Drag to turn, pinch or scroll to zoom, tap a world to go there. Arrow keys turn, plus and minus zoom."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div id="signs" aria-hidden="true"></div>
+
+<header>
+  <button type="button" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="homeText">Solar system</span></button>
+  <button type="button" class="tuck" id="tuck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/><path class="slash" d="M4.5 19.5l15-15"/></svg><span>Hide text</span></button>
+  <button type="button" id="about" aria-label="About this page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
+</header>
+
+<main id="foot">
+  <section id="panel" aria-live="polite" hidden>
+    <div id="top">
+      <div><h2 id="name"></h2><p id="kind"></p></div>
+      <button type="button" id="more" aria-expanded="false" aria-controls="deep"><span>Facts</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    </div>
+    <p id="text"></p>
+    <button type="button" id="veil" hidden></button>
+    <div id="wind" hidden><label for="age" id="ageText"></label><input type="range" id="age" min="0" max="1" step="any" value="1"></div>
+    <div id="see" class="chips" role="group" aria-label="Look closer"></div>
+    <div id="deep" hidden>
+      <div id="size"></div>
+      <dl id="facts"></dl>
+      <div id="moons"></div>
+      <p id="note"></p>
+    </div>
+  </section>
+
+  <section id="clock" aria-label="Time" hidden>
+    <p id="speedText"></p>
+    <input type="range" id="speed" min="0" max="12" step="1" aria-label="Speed of time">
+    <div class="ends"><span>Back</span><button type="button" id="now">Set to now</button><span>Forward</span></div>
+  </section>
+
+  <div id="row">
+    <button type="button" id="play" aria-label="Pause time"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14M16 5v14"/></svg></button>
+    <button type="button" id="date" aria-expanded="false" aria-controls="clock"><span id="dateText"></span><small id="rateText"></small></button>
+    <button type="button" id="scale" role="switch" aria-checked="false"><span>True scale</span><i></i></button>
+  </div>
+  <nav id="dock" aria-label="Go to"></nav>
+  <nav id="gdock" aria-label="Stops across the galaxy"></nav>
+</main>
+
+<div id="cap" hidden><i id="rule"></i><p id="ruleText"></p><p id="capText"></p><button type="button" id="then" aria-pressed="false" hidden></button></div>
+<button type="button" id="onward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<p id="toast" role="status"></p>
+
+<dialog id="photo" aria-labelledby="photoTitle">
+  <div id="stage"><img id="shot" alt="" draggable="false"></div>
+  <div id="legend">
+    <h2 id="photoTitle"></h2>
+    <p id="photoText"></p>
+    <p id="photoBy"></p>
+    <p id="photoFrom"></p>
+  </div>
+  <button type="button" class="tuck" id="photoTuck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/><path class="slash" d="M4.5 19.5l15-15"/></svg><span>Hide text</span></button>
+  <button type="button" id="photoShut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" id="photoBack" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" id="photoNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p id="photoCount"></p>
+</dialog>
+
+<div id="sling" role="region" aria-label="Slingshot" hidden></div>
+<div id="key" role="region" aria-label="The keyhole" hidden></div>
+<div id="stand" role="region" aria-label="Standing on Mars" hidden></div>
+<div id="hole" role="region" aria-label="A black hole" hidden></div>
+
+<div id="cover">
+  <div>
+    <h1>Solar system</h1>
+    <p id="coverText">One finger turns it. Two fingers zoom. Tap a world to go there.</p>
+    <div id="bar"><i></i></div>
+    <button type="button" id="again" hidden>Try again</button>
+  </div>
+</div>
+
+<div id="flat" hidden><p></p><img alt=""></div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div id="sheetIn">
+    <button type="button" id="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="sheetTitle">What is real here</h2>
+    <h3>Real</h3>
+    <p>The planets, Pluto and Ceres stand where NASA’s orbit data puts them on the date shown, from 1800 to 2100. So do the comets, and 7,000 asteroids. The big moons start from their real places on December 25, 2026 and keep their real periods. The tilts, spins and moon shadows are real too, and so are the stars.</p>
+    <h3>Close up</h3>
+    <p>The marks on a world are real places. Tap one and you fly down through pictures taken from orbit, each laid where that place really is. The line at the bottom says which spacecraft took the picture, when, and how much ground one dot covers.</p>
+    <ul>
+      <li>As you go down, this page evens out the light, so you can see places where it is night. The shadows you see then are the ones in the pictures. Time slows to its real pace so the ground holds still.</li>
+      <li>Most cameras in orbit see in black and white. The color of Mars, Mercury, the Moon and the icy moons in close-ups is added from wider color maps.</li>
+      <li>Venus is a radar map, because its clouds never clear. Bright means rough, dark means smooth, and the orange is a guess.</li>
+      <li>Photographs whose colors are boosted, or stand for light no eye can see, say so in their captions.</li>
+    </ul>
+    <h3>Standing on Mars</h3>
+    <p>The five views from the ground are photographs, hundreds of them joined together by the rover teams, so you see what the cameras saw.</p>
+    <ul>
+      <li>The cameras didn’t look straight up, so this page carries the sky on from the part they did take. Where the ground fades to black, there is no picture.</li>
+      <li>Where the two ends of a view meet, this page evened out a small step in brightness.</li>
+      <li>Perseverance, Spirit and Opportunity are shown in colors close to the real ones. Curiosity’s are adjusted to daylight on Earth.</li>
+      <li>The places of Perseverance and Curiosity come from maps of their routes. Spirit and Pathfinder can be seen from orbit. Opportunity’s place is only good to a few hundred yards.</li>
+    </ul>
+    <h3>Comets and asteroids</h3>
+    <p>The 25 you can visit follow orbits that this page’s maker worked out from NASA’s data, with the pull of the Sun, the planets and the Moon, day by day from 1800 to 2100. Halley comes back in 1835, 1910, 1986 and 2061 on the right day. The other 7,081 dots are real asteroids too, each with its own name. They keep one steady orbit, so they are close to right near today and drift a little by 1800 or 2100.</p>
+    <ul>
+      <li>There are over a million known asteroids. These are the biggest and best known, plus thousands of icy worlds past Neptune.</li>
+      <li>The dots are far bigger than the real thing. The belt is mostly empty: spacecraft fly through it without steering.</li>
+      <li>Shapes follow spacecraft pictures or radar where there are any. Only Vesta, Bennu and Ryugu have a real map. The ground on all the others is made up, and each one’s facts say so.</li>
+      <li>A tail’s direction and bend are worked out from the comet’s speed and the push of sunlight. How long and how bright it is varies from visit to visit, so that is an estimate. From far out, tails are drawn longer than they are, or you would hardly see them. True scale shows their real length.</li>
+      <li>Nothing here crashes: Apophis and the rest pass Earth by.</li>
+    </ul>
+    <h3>Apophis, its spacecraft and the keyholes</h3>
+    <ul>
+      <li>Apophis follows JPL’s newest path. All 76 of its close passes on JPL’s list from 1905 to 2095 come out within about 30,000 miles, and the 2029 pass uses JPL’s own numbers.</li>
+      <li>OSIRIS-APEX flies NASA’s own planned path. Ramses keeps the dates ESA and JAXA have announced, but its path isn’t published, so this page drew one that fits. Both models are simple and made by hand, and beside Apophis they are drawn far too big.</li>
+      <li>The keyholes come from a 2013 study by JPL and others: 616 meters wide for 2036 and 2.25 meters for 2068. This page worked them out again by flying many different aims past Earth, and they landed within 10 miles of the study’s.</li>
+      <li>The what if is not real. Apophis is aimed 765 miles from the 2036 keyhole and about 55 miles from the 2068 one, and its aim is known to about 2 miles. Radar in March 2021 ruled out a hit for at least 100 years.</li>
+    </ul>
+    <h3>Planet dance</h3>
+    <p>Each line joins two planets where they really are on that day. The figure is real geometry, but distances are squeezed unless you turn on true scale, so the petals are fuller than they would be on a true map.</p>
+    <h3>Where the pictures run out</h3>
+    <p>Only one spacecraft, Voyager 2, has ever visited Uranus and Neptune, in 1986 and 1989. So their moons stay blurry, and so do most of Triton, half of Pluto and Charon, and parts of Io, Europa and Callisto. Jupiter, Saturn, Uranus and Neptune have no ground to land on. Zoom in on them as far as you can and their photographs open.</p>
+    <h3>Out in the galaxy</h3>
+    <p>Keep zooming out, or tap <b>Galaxy</b>, and the journey goes on to the stars. Distances and sizes out there are true, with nothing squeezed. Each stop stands in its real direction at its measured distance, and the pictures are as wide as the real thing.</p>
+    <ul>
+      <li>The Milky Way seen from outside is a drawing by NASA, because no camera has ever been there. The loose stars in it are strewn by chance to match the drawing.</li>
+      <li>Nebulae are deep clouds, but every photograph was taken from one side, so here they are flat pictures that face home. Some are turned, to stand the way their telescope teams show them.</li>
+      <li>The pictures of the Pleiades and Andromeda come without a stated width, so their size here is worked out from the stars in them and is rough.</li>
+      <li>Around the Sun, 1,882 real stars stand where they were measured to be. Most of those distances were taken from the ground in the last century: many are good to a few hundredths, some are off by a tenth or two. Faint stars are drawn brighter than they would look, or you would see almost none.</li>
+      <li>Far distances are hard to measure. The one to a nebula can be off by a tenth or more.</li>
+      <li>All star surfaces are drawn. The tilt of Proxima b’s orbit isn’t known, so it is a guess.</li>
+      <li>The star patterns behind are the ones seen from Earth. They fade as you leave, because they only look right from here.</li>
+      <li>You fly far faster than light. Nothing real can.</li>
+    </ul>
+    <h3>Out to the edge of the universe</h3>
+    <p>Past Andromeda, or straight there with <b>Universe</b>, every dot is a real galaxy or quasar. DESI, an instrument on a telescope in Arizona, measured how far the light of each one has been stretched, and that gives its distance. Of the millions in its first public catalog, 370,000 are drawn: the brighter ones near us, and a chance pick farther out.</p>
+    <ul>
+      <li>The map has the shape of two fans because DESI looks out through the clear sky above and below our galaxy’s dust, from the north, and had only just begun. The gaps are places nobody measured for this catalog, not empty space.</li>
+      <li>Close to us, that map starts about 150 million light-years out. Nearer than that, about 1,400 small galaxies from another DESI list fill in. Their distances are rough.</li>
+      <li>Places are where things are now, worked out with the numbers for the universe from ESA’s Planck satellite. Other careful measurements of how fast space is growing differ by almost a tenth, and nobody knows why yet.</li>
+      <li>The dots are made far bigger and brighter than real galaxies would look. Nearby, brighter dots have more neighbors, so the threads stand out. Far out, the color tells the kind: gold and orange for old galaxies, blue for ones making stars, pale green for quasars.</li>
+      <li>The ball at the edge is Planck’s real map of the oldest light. We see it from the inside. The view from outside is made up, because nobody can stand there.</li>
+      <li>In Stephan’s Quintet, one galaxy is really much nearer than the rest. The photograph is flat, so here all five stand together.</li>
+      <li>Winding time back shrinks the space between galaxies by the right amount. It does not show how the galaxies themselves grew and gathered.</li>
+    </ul>
+    <h3>On Earth when this light left</h3>
+    <p>For most stops this is as sure as the distance. A nebula said to be 1,500 light-years away may really be 1,300, and then the date moves too. For near stars the page works out the year from today’s date.</p>
+    <h3>The black hole</h3>
+    <p>The picture is worked out live. For each dot, a ray of light is followed backward from your eye along the path that Einstein’s equations give it near a black hole that doesn’t spin. The bent stars, the dark shadow, the arch over the top, the thin ring and the brighter side all come out of that by themselves. The pull, times and sizes during the fall are real numbers for the hole you pick.</p>
+    <ul>
+      <li>Real black holes spin, which would make the shadow slightly lopsided and bring the gas closer in.</li>
+      <li>The swirls in the gas are made up, its colors are made stronger, and it is drawn cooler than it often is. Really hot disks shine blue-white or mostly in X-rays.</li>
+      <li>In reality Sagittarius A* and M87’s black hole have a thicker, thinner-spread haze of gas, not a neat disk like this. The haze is used only for the blurred picture beside the real photo, where how it glows is a simple guess.</li>
+      <li>The stars and Milky Way behind the hole are the sky as seen from Earth, not from there.</li>
+      <li>During the fall the view widens into a fish-eye, so you can see the whole hole, and the film slows down toward the middle.</li>
+      <li>Weights of black holes are measured, but not exactly. TON 618 is the least sure: estimates run from 40 to 66 billion Suns.</li>
+    </ul>
+    <h3>Slingshot</h3>
+    <p>The pull of the Sun and all eight planets on your probe is worked out for real, with each planet where NASA’s orbit data puts it on that day. Launch when and how Voyager 2 did, and the probe here passes Jupiter, Saturn and Uranus within 20,000 miles of where it did, and gets to Neptune two months early.</p>
+    <ul>
+      <li>The game is flat. Real orbits lean a little, and real probes also pass over and under planets.</li>
+      <li>Real thrusters can fix a small miss. These are far stronger, or nobody would ever hit anything. The ring in Look ahead shows how near you have to come.</li>
+      <li>The push is the speed left over once the probe is free of Earth. After that, Earth’s own pull is left out.</li>
+      <li>On the map, planets are drawn far bigger than they are. In the round close-up, sizes, distances and the bend in the path are true.</li>
+      <li>Your stars are kept on this device only.</li>
+    </ul>
+    <h3>Squeezed, until you turn on true scale</h3>
+    <p>At true size, a page this wide would shrink Earth to nothing. So distances and sizes are squeezed: big things less big, far things less far. Planets also swell a little when you zoom out, so you can see them. <b>True scale</b> undoes all of it. Then the dots and names mark worlds that are too small to see.</p>
+    <h3>Simplified</h3>
+    <ul>
+      <li>Every world gets the same amount of sunlight. In truth Neptune gets about 900 times less than Earth.</li>
+      <li>Most moons are drawn on plain circles. The farther from today, the more they drift from their real places.</li>
+      <li>When time runs fast, spins and small moons are held to a speed the eye can follow.</li>
+      <li>The Sun’s surface, the clouds of Venus, Titan’s haze, the glow of air and the comets’ tails are drawn by this page.</li>
+      <li>Only the 20 biggest or best-known moons are here, out of more than 400. Jupiter’s and Neptune’s faint rings are left out.</li>
+    </ul>
+    <h3>Credits</h3>
+    <dl id="credits"></dl>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
