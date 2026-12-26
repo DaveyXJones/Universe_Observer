@@ -2,6 +2,8 @@
 
 The pictures and data in this repository belong to the people and agencies named here, and keep their own terms. Most are from NASA. Pictures from ESA are for educational and informational use. The picture of the Great Red Spot is marked CC NC SA, so it may not be used commercially. Check the source before you reuse any of them.
 
+The photographs are resized, and some are cropped. Photos from ESO, ESA/Hubble and ESA/Webb, and the pictures by the Event Horizon Telescope, are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Rosetta photo of Comet 67P is under [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/). None of the agencies or people named here endorse this project.
+
 ## Maps, data and figures
 
 - **Planet and moon maps:** NASA, JPL-Caltech, the U.S. Geological Survey and mission teams: Magellan, Viking, Voyager, Galileo, Cassini, Dawn, New Horizons and Lunar Reconnaissance Orbiter. Earth: NASA Earth Observatory, Blue Marble and Black Marble (Reto Stöckli, Miguel Román). Moon: NASA’s Scientific Visualization Studio. Saturn’s, Pluto’s and Neptune’s moons: NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute, NASA/Johns Hopkins APL/Southwest Research Institute. Ceres: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA. Public domain or free to use with credit. None of them endorse this page.
